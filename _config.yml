@@ -37,6 +37,7 @@ plugins:
 # the internal "default list".
 #
 exclude:
+  - _local/
   - .sass-cache/
   - .jekyll-cache/
   - gemfiles/
