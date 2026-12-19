@@ -21,3 +21,6 @@ Thumbs.db
 
 # Ignore media processing inputs/outputs
 /media_processing/
+
+# Ignore private local working area (archive, drafts, planning)
+/_local/
