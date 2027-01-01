@@ -1,0 +1,22 @@
+<figure class="turtle-example" data-turtle>
+  <div class="turtle-panes">
+    <img src="{{ '/media/oa-02.png' | relative_url }}" width="564" height="333"
+         alt="Question 4. What shape does this make? Repeat three times, forward 60, right 120 degrees.">
+    <div class="turtle-board" hidden>
+      <svg viewBox="0 0 240 172" aria-hidden="true">
+        <path data-trail stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        <circle data-start r="4" fill="currentColor"/>
+        <g data-pen fill="#e9c180" stroke="#171e1b" stroke-width="1.5">
+          <path d="M13 0L-9 9L-5 0L-9 -9Z"/>
+        </g>
+      </svg>
+      <span data-count></span>
+    </div>
+  </div>
+  <div class="turtle-controls" hidden>
+    <button type="button" data-step>Trace one side</button>
+    <button type="button" data-angle>Try 90° turns</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <figcaption aria-live="polite" aria-atomic="true">Three equal sides and three 120° turns bring the turtle back to its starting point, facing its original direction.</figcaption>
+</figure>

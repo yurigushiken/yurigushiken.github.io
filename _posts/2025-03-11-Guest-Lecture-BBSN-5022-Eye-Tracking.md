@@ -1,40 +1,39 @@
 ---
 layout: post
-title: "Guest Lecture in BBSN 5022: Eye-Tracking & Dynamic Data Analysis"
+title: "Guest Lecture in BBSN 5022: Coding Eye-Tracking Videos"
 date: 2025-03-11 10:00:00 -0400
-categories: academic teaching lcn-lab
+period: "2025"
+section: teaching
+categories: teaching academic lcn-lab
+permalink: /teaching/guest-lecture-bbsn-5022/
+venue: "Teachers College, Columbia University · BBSN 5022"
+tag_label: "Guest Lecture"
 thumbnail: /media/Screenshot%202025-03-21%20201549.png
-subtitle: "Guest lecture in Dr. Jean Tang-Lonardo's BBSN 5022 course."
+description: "Invited graduate methods lecture in Dr. Jean Tang-Lonardo's course on using computer vision to automate eye-tracking video analysis."
 ---
 
-<div style="padding: 15px; border: 1px solid #555; border-radius: 5px; margin-bottom: 20px; background-color: #333a45;">
-  <h3 style="margin-top: 0; color: #eee;">What it is:</h3>
-  <p style="font-size: 1.1em; color: #ccc;">Guest lecture in Dr. Jean Tang-Lonardo's BBSN 5022 course." (<a href="https://yurigushiken.github.io/academic/research/lcn-lab/2025/03/04/Columbia-AI-Summit-poster-contribution.html" style="color: #7cc5ff;">see poster</a>).</p>
-  
-  <h3 style="color: #eee;">What we did:</h3>
-  <ul style="font-size: 1.1em; list-style-type: disc; padding-left: 20px; color: #ccc;">
-    <li>Present the "Eye-Track-ML" automated eye-tracking video coding pipeline.</li>
-    <li>Explain how computer vision models can streamline data analysis for eye-tracking.</li>
-    <li>For more information about the project, see our Eye-Track-ML post.</li>
-  </ul>
+<div class="project-summary">
+  <div class="summary-meta-grid">
+    <div><span class="meta-label">Course</span><span class="meta-value">BBSN 5022 (Dr. Jean Tang-Lonardo), Teachers College, Columbia University</span></div>
+    <div><span class="meta-label">Co-Presenter</span><span class="meta-value">Yuexin Li</span></div>
+    <div><span class="meta-label">Topic</span><span class="meta-value">Automating frame-by-frame AOI coding for developmental eye-tracking studies with YOLOv11 &amp; SAM2.1</span></div>
+  </div>
+  <div class="action-links">
+    <a class="btn-link" href="https://docs.google.com/presentation/d/19dn7Ofb3AKbYZue11uwxMFQ5_q7ibumn98WbwpployI/edit?usp=sharing" target="_blank" rel="noopener">View Lecture Slides</a>
+    <a class="btn-link" href="/research/eye-track-ml/">Eye-Track ML Project</a>
+  </div>
 </div>
 
-<div style="text-align: center;">
-  <img src="/media/VideoCapture_20250321-220031.jpg" alt="Lecture Capture" width="66.7%" />
-  <p><em>Presenting Eye-Track-ML to BBSN 5022, Teachers College</em></p>
-</div>
+My lab partner, Yuexin Li, and I gave an invited guest lecture in Dr. Jean Tang-Lonardo's graduate course **BBSN 5022**, walking students through the bottlenecks of manual eye-tracking coding and demonstrating how our [Eye-Track ML](/research/eye-track-ml/) pipeline applies modern computer vision models to eye-tracking videos.
 
-<details style="margin-bottom: 20px; background-color: #282c34; padding: 15px; border-radius: 5px; border: 1px solid #444;">
-  <summary style="cursor: pointer; font-weight: bold; color: #7cc5ff; font-size: 1.2em;">Read Full Project Details...</summary>
-  <div style="padding-top: 15px; color: #bbb;" markdown="1">
+<figure class="post-figure">
+  <img src="/media/VideoCapture_20250321-220031.jpg" alt="Presenting Eye-Track ML to BBSN 5022 at Teachers College" class="lecture-image">
+  <figcaption>Presenting Eye-Track ML to BBSN 5022, Teachers College.</figcaption>
+</figure>
 
-[![Slideshow Cover of Guest Lecture](/media/Screenshot%202025-03-21%20201549.png)](https://docs.google.com/presentation/d/19dn7Ofb3AKbYZue11uwxMFQ5_q7ibumn98WbwpployI/edit?usp=sharing) 
-
-My lab partner, Yuexin Li, and I presented our [Eye-Track-ML project](/academic/research/2025/03/04/Columbia-AI-Summit-poster-contribution.html) as guest lecturers in Dr. Jean Tang-Lonardo's BBSN 5022 course.
-
-We presented the challenges of traditional manual coding methods and how our automated pipeline using computer vision models streamlines the process. For more information see our [Coding Machine](/automation/tools/2025/01/04/Coding-Machine.html) project.
-
-Please see the slides from our guest lecture [here](https://docs.google.com/presentation/d/19dn7Ofb3AKbYZue11uwxMFQ5_q7ibumn98WbwpployI/edit?usp=sharing).
-</div>
-</details>
-
+<figure class="post-figure">
+  <a href="https://docs.google.com/presentation/d/19dn7Ofb3AKbYZue11uwxMFQ5_q7ibumn98WbwpployI/edit?usp=sharing" target="_blank" rel="noopener">
+    <img src="/media/Screenshot%202025-03-21%20201549.png" alt="Slideshow Cover of BBSN 5022 Guest Lecture" class="lecture-image">
+  </a>
+  <figcaption>Lecture slide deck cover (<a href="https://docs.google.com/presentation/d/19dn7Ofb3AKbYZue11uwxMFQ5_q7ibumn98WbwpployI/edit?usp=sharing" target="_blank" rel="noopener">open presentation</a>).</figcaption>
+</figure>

@@ -1,0 +1,72 @@
+.post-content .turtle-example {
+  margin: 1.4rem 0 2.4rem;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+.turtle-panes {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.post-content .turtle-panes img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 5px;
+  filter: brightness(.87);
+}
+.turtle-board {
+  position: relative;
+  border-radius: 5px;
+  color: #9ad5b9;
+  background: radial-gradient(#34473f 1px, transparent 1px) center / 14px 14px #111b17;
+}
+.turtle-board svg { display: block; width: 100%; max-height: 230px; }
+.turtle-board [data-count] {
+  position: absolute;
+  bottom: 7px;
+  right: 11px;
+  font: 12px var(--font-mono);
+}
+.turtle-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.turtle-controls button {
+  min-height: 44px;
+  padding: 8px 12px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  font: 500 14px var(--font-sans);
+  cursor: pointer;
+}
+.turtle-controls [data-step] { background: #a3d8bd; color: #102a20; }
+.turtle-controls [data-reset] { border-color: transparent; }
+.turtle-controls button:hover { border-color: currentColor; }
+.turtle-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.turtle-controls [data-step]:focus-visible { outline-color: var(--text-primary); }
+.post-content .turtle-example figcaption {
+  min-height: 3.1em;
+  font: 15px/1.55 var(--font-sans);
+  text-align: left;
+  color: var(--text-body);
+  margin-top: 14px;
+}
+.post-content .turtle-rubric { padding: 0 0 0 1.6em; margin: 1.3em 0 2.4em; }
+.post-content .turtle-rubric li { padding: .75em 0 .75em .6em; border-top: 1px solid var(--border-subtle); }
+.turtle-rubric li::marker { font-family: var(--font-mono); color: var(--text-secondary); }
+.turtle-rubric strong { display: block; }
+@media (max-width: 640px) {
+  .turtle-panes { grid-template-columns: 1fr; }
+  .turtle-board svg { max-height: 165px; }
+  .turtle-controls button { padding: 6px 8px; font-size: 13px; }
+  .post-content .turtle-example figcaption { min-height: 4.65em; }
+}

@@ -1,112 +1,53 @@
 ---
 layout: post
-title: "Look Who's Giving: Developmental Shift in Attention From Object Movement to the Faces"
+title: "Look Who's Giving: Infant Event Parsing of Give & Show Events"
 date: 2025-11-29 10:00:00 -0500
-categories: research lcn-lab development
+period: "2025-2026"
+section: research
+categories: research development eye-tracking lcn-lab
+permalink: /research/infant-event-parsing/
+venue: "LCN Lab · CDS 2026 (Montreal)"
+tag_label: "Developmental · Eye-Tracking"
 thumbnail: /media/infant_eye-tracking_v2.jpg
-subtitle: "Infant eye-tracking analysis of give/show events."
+guided_replay: true
+description: "When someone gives a toy to another person, where do infants look? We compared how infants aged 7 to 11 months moved their eyes between faces, bodies and the toy when someone gave it or simply showed it."
+featured: true
 ---
 
-<div style="padding: 15px; border: 1px solid #555; border-radius: 5px; margin-bottom: 20px; background-color: #333a45;">
-  <h3 style="margin-top: 0; color: #eee;">What it is:</h3>
-  <p style="font-size: 1.1em; color: #ccc;">A Language and Cognitive Neuroscience Lab study examining how infants parse "give" events using eye-tracking.</p>
-  
-  <h3 style="color: #eee;">What we did:</h3>
-  <ul style="font-size: 1.1em; list-style-type: disc; padding-left: 20px; color: #ccc;">
-    <li>Analyzed eye-tracking data from 7-11-month-old infants and adults viewing "Give" and "Show" events.</li>
-    <li>Quantified gaze-transition strategies (Toy <-> Body, Face <-> Toy, Face <-> Face) to capture the developmental shift from tracking motion paths to linking social agents with objects.</li>
-    <li>Validated that the shift disappears in inverted (upside-down) controls, indicating semantic rather than low-level visual drivers.</li>
-    <li><a href="https://github.com/yurigushiken/ier_analysis-2" style="color: #7cc5ff;">View project on GitHub</a></li>
-    <li><a href="https://docs.google.com/document/d/1z3gO30xdPWrcsX5qYWvljeWNdxxwHL-vcqHfk6ucMcI/edit?tab=t.0" style="color: #7cc5ff;">Read our VSS abstract</a></li>
-  </ul>
-</div>
-
-<!-- Top (Main) Swiper -->
-<div style="--swiper-navigation-color: #fff; --swiper-pagination-color: #333; margin-bottom: 10px; background-color: #383838;" class="swiper givingSwiperMain">
-  <div class="swiper-wrapper">
-    <div class="swiper-slide">
-      <div style="text-align: center; border: 1px solid #ddd; padding: 10px; height: 400px; display: flex; flex-direction: column; justify-content: space-between;">
-        <div style="flex-grow: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-          <img src="/media/infant_event-representations-v2-gif.gif" alt="Adult subject gaze pattern" style="max-width: 100%; max-height: 90%; object-fit: contain;">
-        </div>
-        <p style="text-align: center; font-size: 0.9em; margin-top: 10px; flex-shrink: 0;">
-          Adult subject gaze pattern. (processed with <a href="https://yurigushiken.github.io/automation/tools/lcn-lab/2025/01/04/Coding-Machine.html" style="color: #7cc5ff;" target="_blank">Eye-Track RL project</a>)
-        </p>
-      </div>
-    </div>
-    <div class="swiper-slide">
-      <div style="text-align: center; border: 1px solid #ddd; padding: 10px; height: 400px; display: flex; flex-direction: column; justify-content: space-between;">
-        <div style="flex-grow: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-          <img src="/media/infant_event-representations-original-video-gif.gif" alt="Infant event representations original" style="max-width: 100%; max-height: 90%; object-fit: contain;">
-        </div>
-        <p style="text-align: center; font-size: 0.9em; margin-top: 10px; flex-shrink: 0;">
-          Infant Event Representations Original. <a href="https://www.youtube.com/watch?v=M90Rbu8EGZc&feature=youtu.be" style="color: #7cc5ff;" target="_blank">YouTube video</a>
-        </p>
-      </div>
-    </div>
+<div class="project-summary">
+  <div class="summary-meta-grid">
+    <div><span class="meta-label">Lab</span><span class="meta-value">Language and Cognitive Neuroscience Lab (Teachers College, Columbia University)</span></div>
+    <div><span class="meta-label">Venue</span><span class="meta-value">Cognitive Development Society (CDS) 2026 Poster (Montreal)</span></div>
+    <div><span class="meta-label">Methods</span><span class="meta-value">Eye tracking with infants aged 7 to 11 months and adults, gaze-transition analysis, <a href="/research/eye-track-ml/">Eye-Track ML</a> AOI coding</span></div>
   </div>
-  <div class="swiper-button-next"></div>
-  <div class="swiper-button-prev"></div>
-</div>
-
-<!-- Bottom (Thumbs) Swiper -->
-<div thumbsSlider="" class="swiper givingSwiperThumbs" style="height: 100px; box-sizing: border-box; padding: 10px 0;">
-  <div class="swiper-wrapper">
-    <div class="swiper-slide" style="width: 50%; height: 100%; opacity: 0.4;">
-      <img src="/media/infant_event-representations-v2-gif.gif" style="width:100%; height: 100%; object-fit: cover;" />
-    </div>
-    <div class="swiper-slide" style="width: 50%; height: 100%; opacity: 0.4;">
-      <img src="/media/infant_event-representations-original-video-gif.gif" style="width:100%; height: 100%; object-fit: cover;" />
-    </div>
+  <div class="action-links">
+    <a class="btn-link" href="/media/CDS-poster.pdf" target="_blank" rel="noopener">CDS 2026 Poster (PDF)</a>
+    <a class="btn-link" href="https://docs.google.com/document/d/1z3gO30xdPWrcsX5qYWvljeWNdxxwHL-vcqHfk6ucMcI/edit?tab=t.0" target="_blank" rel="noopener">CDS 2026 Abstract</a>
   </div>
 </div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    var givingThumbs = new Swiper(".givingSwiperThumbs", {
-      spaceBetween: 10,
-      slidesPerView: 2,
-      freeMode: true,
-      watchSlidesProgress: true,
-      clickable: true,
-      centeredSlides: false,
-    });
-    var givingMain = new Swiper(".givingSwiperMain", {
-      spaceBetween: 10,
-      navigation: {
-        nextEl: ".givingSwiperMain .swiper-button-next",
-        prevEl: ".givingSwiperMain .swiper-button-prev",
-      },
-      thumbs: {
-        swiper: givingThumbs,
-      },
-      loop: true,
-      keyboard: {
-        enabled: true,
-      },
-    });
-  });
-</script>
+## Overview
 
-<style>
-  .givingSwiperThumbs .swiper-slide-thumb-active {
-    opacity: 1 !important;
-  }
-</style>
+How do infants begin to understand who does what to whom, even before they can describe these events in words? When one person gives another person a toy, what do infants pay attention to? Does this change when the person shows the toy instead?
 
-<details style="margin-bottom: 20px; background-color: #282c34; padding: 15px; border-radius: 5px; border: 1px solid #444;">
-  <summary style="cursor: pointer; font-weight: bold; color: #7cc5ff; font-size: 1.2em;">Read Full Project Details...</summary>
-  <div style="padding-top: 15px; color: #bbb;" markdown="1">
+Using eye-tracking data from infants aged 7 to 11 months and adults processed through our [Eye-Track ML](/research/eye-track-ml/) computer-vision pipeline, we quantified frame-by-frame gaze transitions between **faces**, **bodies**, and the **toy** during **GIVE** and **SHOW** videos:
 
-### Abstract (shortened)
+- **Younger infants (7 months)** prioritized **Toy ↔ Body** transitions, closely tracking the physical motion path of the object.
+- **Older infants (10 to 11 months) and adults** shifted toward **Face ↔ Toy** and **Face ↔ Face** transitions, linking social agents with the transferred object.
+- **Give vs. Show asymmetry:** For **GIVE**, infants approach adult-like Face ↔ Face gaze patterns by 10 to 11 months. For **SHOW**, which involves inferring communicative intent, infants do not reach adult levels by 11 months.
+- **Inverted controls:** Turning the videos upside down eliminated this developmental shift, indicating semantic event parsing rather than low-level visual salience.
 
-How do pre-linguistic infants carve dynamic "give" events into the argument roles required for language (giver, recipient, object)? We analyzed gaze transitions from 7-to-11-month-old infants and adults viewing "Give" and "Show" videos.
+Taken together, these findings trace a developmental transition from tracking object physics to constructing relational event structures that support verb learning.
 
-- **Younger infants (7 months)** prioritized Toy <-> Body transitions, closely following the physical motion of the object.
-- **Older infants and adults** shifted to Face <-> Toy and Face <-> Face transitions, linking agents and objects rather than pure motion paths.
-- **Inverted controls** removed this shift, suggesting the change reflects semantic understanding, not low-level visual salience.
+---
 
-Taken together, the data reveal a developmental move from tracking the physics of motion to constructing a relational structure that could support verb learning for actions like "give" and "show".
+## Eye-Tracking Visualizations
 
-  </div>
-</details>
+{% include guided-replay.html %}
+
+---
+
+## Related Tools
+
+- **Automated AOI Coding Pipeline:** [Eye-Track ML](/research/eye-track-ml/) (YOLOv11 + SAM2.1 workflow developed for this dataset).
+- **Interactive Gaze Inspection:** [Infant Event Representations Heatmap Viewer](/research/heatmap-viewer/).

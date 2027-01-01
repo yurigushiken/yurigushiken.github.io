@@ -1,31 +1,25 @@
 ---
 layout: post
-title: "(Essay) On Anthropomorphism: AI in the Digital Age"
+title: "On Anthropomorphism: AI in the Digital Age"
 date: 2023-12-20 00:00:00 -0400
-categories: education cognition AI learning-projects
-thumbnail: /media/li01.png
-subtitle: "An essay arguing that anthropomorphizing AI systems produces better outputs."
+period: "2023"
+section: projects
+categories: writing cognition ai
+permalink: /projects/on-anthropomorphism/
+venue: "MSTU 4133 (Teachers College)"
+tag_label: "Essay · Cognition & AI"
+description: "In this 2023 essay, I argue that we get the best results from AI when we interact with it as if it were human. After all, it is trained on human data."
 ---
 
-<div style="padding: 15px; border: 1px solid #555; border-radius: 5px; margin-bottom: 20px; background-color: #333a45;">
-  <h3 style="margin-top: 0; color: #eee;">What it is:</h3>
-  <p style="font-size: 1.1em; color: #ccc;">An essay arguing that anthropomorphizing AI systems produces better outputs.</p>
-  
-  <h3 style="color: #eee;">What I did:</h3>
-  <ul style="font-size: 1.1em; list-style-type: disc; padding-left: 20px; color: #ccc;">
-    <li>Analyze human-like characteristics already embedded in language models.</li>
-    <li>Identify pattern: applying principles of human cognition (like emotional engagement, step-by-step reasoning, and iterative decision-making) to LLMs leads to significant performance improvements.</li>
-    <li>Conclude that interacting with AI systems like humans yields better results, regardless of philosophical debates on AI consciousness or rights.</li>
-  </ul>
+<div class="project-summary">
+  <div class="summary-meta-grid">
+    <div><span class="meta-label">Format</span><span class="meta-value">Long-form essay (~3,700 words)</span></div>
+    <div><span class="meta-label">Themes</span><span class="meta-value">Embodied cognition, ACT-R / SOAR, System 1 &amp; 2 reasoning, Tree of Thoughts, LLM world models</span></div>
+  </div>
+  <div class="action-links">
+    <a class="btn-link" href="/media/MSTU4133_Final_YuriGushiken-submit-copy.pdf" target="_blank" rel="noopener">Download Original Paper (PDF)</a>
+  </div>
 </div>
-
-<details style="margin-bottom: 20px; background-color: #282c34; padding: 15px; border-radius: 5px; border: 1px solid #444;">
-<summary style="cursor: pointer; font-weight: bold; color: #adbac7; margin-bottom: 10px;">Read Full Essay ...</summary>
-<div markdown="1">
-
----
-
-On Anthropomorphism
 
 ## Introduction
 
@@ -61,9 +55,9 @@ Research continues into how neural networks function (Blazek, 2022) and why emot
 
 ## Process reasoning
 
-Educators and students understand the importance of showing work when solving problems. This practice demonstrates the student's thought process to the teacher, while aiding in the student's cognitive development by encouraging methodical, step-by-step reasoning. Australian mathematicians Norman Wildberger and Daniel Mansfield document an early instance of step-by-step reasoning in their analysis of 3000–4000-year-old Babylonian clay tablets. Amongst the tablets are some of the earliest evidence of formal education (worked math problems) and a table of reciprocals (a reference document, similar to a multiplication table today), which represents the world's oldest known trigonometric table – huge contributions to our understanding of Babylonian culture and sexagesimal trigonometry (Mansfield, 2017). By studying ancient cuneiform tablets, Wildberger and Mansfield show that ancient Babylonian scribes "thought in algorithms, or procedures, that you go step-by-step to get an answer. That's how they encoded their information" (Wildberger, 2017). In analysis of multiple instructional and educational clay tablets, they determine it was the procedure that was important to ancient scribes and students, and not the answer, stating that "The answer is usually something very trivial for them in fact, they procedure is what they are being trained on" (Wildberger).
+Educators and students understand the importance of showing work when solving problems. This practice demonstrates the student's thought process to the teacher, while aiding in the student's cognitive development by encouraging methodical, step-by-step reasoning. Australian mathematicians Norman Wildberger and Daniel Mansfield document an early instance of step-by-step reasoning in their analysis of Babylonian clay tablets dating back 3,000 to 4,000 years. Amongst the tablets are some of the earliest evidence of formal education (worked math problems) and a table of reciprocals (a reference document, similar to a multiplication table today), which represents the world's oldest known trigonometric table. These discoveries made huge contributions to our understanding of Babylonian culture and sexagesimal trigonometry (Mansfield, 2017). By studying ancient cuneiform tablets, Wildberger and Mansfield show that ancient Babylonian scribes "thought in algorithms, or procedures, that you go step-by-step to get an answer. That's how they encoded their information" (Wildberger, 2017). In analysis of multiple instructional and educational clay tablets, they determine it was the procedure that was important to ancient scribes and students, and not the answer, stating that "The answer is usually something very trivial for them in fact, they procedure is what they are being trained on" (Wildberger).
 
-These same principles of multi-step reasoning can be used to gain similar benefits in output quality in large language models. Lightman et al., motivated by reducing costs and increasing efficiency of training LLMs, researched whether models solve mathematical problems better with outcome supervision, which provides feedback (or reward) for a final result, or process supervision, which provides feedback for each intermediate reasoning step (Lightman et al., 2023). In other words, do the models perform better when simply delivering the answer, or when they show step-by-step reasoning? Lightman et al. found that process supervision (working problems step-by-step) led to a 2.6x improvement in training data efficiency when compared to outcome (final answer only) supervision. Process supervision also helped in reducing false positives – cases where a model produced the correct answer but with incorrect reasoning or logic.
+These same principles of multi-step reasoning can be used to gain similar benefits in output quality in large language models. Lightman et al., motivated by reducing costs and increasing efficiency of training LLMs, researched whether models solve mathematical problems better with outcome supervision, which provides feedback (or reward) for a final result, or process supervision, which provides feedback for each intermediate reasoning step (Lightman et al., 2023). In other words, do the models perform better when simply delivering the answer, or when they show step-by-step reasoning? Lightman et al. found that process supervision (working problems step-by-step) led to a 2.6x improvement in training data efficiency when compared to outcome (final answer only) supervision. Process supervision also helped in reducing false positives, cases where a model produced the correct answer but with incorrect reasoning or logic.
 
 Other researchers similarly have similarly applied step-by-step reasoning to language models. In their 2023 paper, titled "Large Language Models are Zero-Shot Reasoners", Kojima and colleagues created a new prompting method to improve zero-shot performance in LLMs called "Zero-shot-Chain of Thought". "Chain of thought" indicates the process of breaking down a problem into smaller, more manageable steps. "Zero-shot" means the user offers no examples when making a query, while "one-shot" means providing one example, "two shot" means providing two examples, and so on. Zero-shot responses typically have lower accuracy due to the lack of contextual examples. Kojima et al. found that incorporating the phrase "Let's think step by step" to zero-shot prompts significantly enhances LLMs' reasoning capabilities and output responses.
 
@@ -75,7 +69,7 @@ To use or not to use Zero-Shot-CoT is like the choice between meticulously solvi
 
 Humans can improve reasoning skills by taking longer to reach conclusions and considering more alternative conclusions (Sternberg, 2006). Taking longer allows the reasoner to review past information, which then informs subsequent decisions in an iterative process. The concept of iterative reasoning, where one systematically evaluates multiple possibilities before arriving at a conclusion, is both a human trait and an applicable strategy in enhancing language models. Yao et al. (2023) in their 'Tree of Thoughts' (ToT) paper, use and cite cognitive science research on decision making to significantly improve problem-solving capabilities in LLMs.
 
-In the language of Daniel Kahneman's "System 1 and System 2" theory of human cognitive processing (2011), language models operate in system 1 – a fast, automatic, intuition-based mode of thinking (Yao et al., 2023). Imagine for a moment that you are limited to responding to a query like our current language models: Once you begin you can't backtrack. If your response begins poorly, it's difficult to recover. You can't plan beyond the next token. To know when your response is complete, you must look behind. This imagination exercise offers a glimpse as to why models are poor at planning (and sometimes poor at answering generally) – "Please write a story in 100 words" rarely results in a story of exactly 100 words.
+In the language of Daniel Kahneman's "System 1 and System 2" theory of human cognitive processing (2011), language models operate in system 1, a fast, automatic, intuition-based mode of thinking (Yao et al., 2023). Imagine for a moment that you are limited to responding to a query like our current language models: Once you begin you can't backtrack. If your response begins poorly, it's difficult to recover. You can't plan beyond the next token. To know when your response is complete, you must look behind. This imagination exercise offers a glimpse as to why models are poor at planning (and sometimes poor at answering generally). For example, "Please write a story in 100 words" rarely results in a story of exactly 100 words.
 
 Operating in system 1 does not allow for planning. To steer an LLM's thinking toward a slower, more deliberate, and more logical "system 2"-type reasoning ToT guides a language model through a series of steps, or reasoned paths, with different branches and backtracking to guide an AI toward a response that is more coherent, logically consistent, and reflective of a deeper understanding of the query.
 
@@ -97,15 +91,15 @@ The implications of this conclusion emphasize key philosophical and ethical ques
 
 ## Abstract
 
-Research in artificial intelligence consistently shows that applying knowledge of human cognition to AI systems enhances their performance. This is an iterative process – as we further embed aspects of human cognition into AI systems, they become more human, opening avenues for more applications. For this reason, I propose that the best way to interact with and think of AI systems is as if they are human beings. I begin by analyzing the human-like characteristics already embedded in language models to better understand why they respond to human cognitive approaches. I then examine aspects of human cognition – emotional engagement, step-by-step reasoning, and iterative decision-making processes – and the direct application of these concepts in large language models (LLMs), as well as the positive results. These studies serve as empirical evidence supporting human treatment of AI systems.
+Research in artificial intelligence consistently shows that applying knowledge of human cognition to AI systems enhances their performance. This is an iterative process. As we further embed aspects of human cognition into AI systems, they become more human, opening avenues for more applications. For this reason, I propose that the best way to interact with and think of AI systems is as if they are human beings. I begin by analyzing the human-like characteristics already embedded in language models to better understand why they respond to human cognitive approaches. I then examine aspects of human cognition (emotional engagement, step-by-step reasoning, and iterative decision-making processes) and the direct application of these concepts in large language models (LLMs), as well as the positive results. These studies serve as empirical evidence supporting human treatment of AI systems.
 
-**Final Paper – MSTU-4133: Computers and Cognition**
+**Final Paper · MSTU-4133: Computers and Cognition**
 
 Posted on December 20, 2023
 
 **For the Best Experience, Treat Me Like a Human!**
 
-Yuri Gushiken | mkg2145@tc.columbia.edu
+Yuri Gushiken &#124; mkg2145@tc.columbia.edu
 
 Teachers College, Columbia University
 
@@ -118,7 +112,7 @@ Dr. Rachel Um
 
 ## References
 
-Altman, S., & Murati, M. (2023, October 21). OpenAI CEO Sam Altman and CTO Mira Murati on the Future of AI and ChatGPT | WSJ Tech Live 2023 [Video]. YouTube. https://www.youtube.com/watch?v=byYlC2cagLw
+Altman, S., & Murati, M. (2023, October 21). OpenAI CEO Sam Altman and CTO Mira Murati on the Future of AI and ChatGPT &#124; WSJ Tech Live 2023 [Video]. YouTube. https://www.youtube.com/watch?v=byYlC2cagLw
 
 Awasthi, A., Sarawagi, S., Goyal, R., Ghosh, S., & Piratla, V. (2019). PIE: Parallel Iterative Edit Models for Local Sequence Transduction. GitHub repository. https://github.com/awasthiabhijeet/PIE
 
@@ -132,13 +126,13 @@ de Waal, F. (2016, April 8). What I Learned From Tickling Apes. The New York Tim
 
 Driess, D., Xia, F., Sajjadi, M. S. M., Lynch, C., Chowdhery, A., Ichter, B., Wahid, A., Tompson, J., Vuong, Q., Yu, T., Huang, W., Chebotar, Y., Sermanet, P., Duckworth, D., Levine, S., Vanhoucke, V., Hausman, K., Toussaint, M., Greff, K., Zeng, A., Mordatch, I., & Florence, P. (2023). PaLM-E: An Embodied Multimodal Language Model. arXiv:2303.03378 [cs.LG]. https://doi.org/10.48550/arXiv.2303.03378
 
-Frith, C. D., & Frith, U. (2012). Mechanisms of Social Cognition. Annual Review of Psychology, 63, 287–313. https://doi.org/10.1146/annurev-psych-120710-100449
+Frith, C. D., & Frith, U. (2012). Mechanisms of Social Cognition. Annual Review of Psychology, 63, 287-313. https://doi.org/10.1146/annurev-psych-120710-100449
 
 Germanidis, A. (2023, December 11). Introducing General World Models. Runway Research. https://research.runwayml.com/introducing-general-world-models
 
 Hall, D. (Producer). (2019, December 10). The ELIZA Effect. 99% Invisible. Retrieved from https://99percentinvisible.org/episode/the-eliza-effect/
 
-Kaizer, L. (2023). (2023, November 2). Deep Learning Decade and GPT-4. AI HOUSE | Lukasz Kaiser, OpenAI | AI for Ukraine: Season 2 [Video]. YouTube. https://www.youtube.com/watch?v=Vrvc2rPuXTE
+Kaizer, L. (2023). (2023, November 2). Deep Learning Decade and GPT-4. AI HOUSE &#124; Lukasz Kaiser, OpenAI &#124; AI for Ukraine: Season 2 [Video]. YouTube. https://www.youtube.com/watch?v=Vrvc2rPuXTE
 
 Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., & Iwasawa, Y. (2023). Large Language Models are Zero-Shot Reasoners. arXiv preprint arXiv:2205.11916. https://doi.org/10.48550/arXiv.2205.11916
 
@@ -176,7 +170,7 @@ Shanahan, M. (2023). Machine Learning Street Talk (MLST). 2023. #93 Prof. Murray
 
 Sternberg, R. J. (2011). Cognitive psychology (6th ed.). Cengage Learning.
 
-Sternberg, R. J. (2006). The Nature of Creativity. Creativity Research Journal, 18(1), 87–98.
+Sternberg, R. J. (2006). The Nature of Creativity. Creativity Research Journal, 18(1), 87-98.
 
 Sutskever, I., & Huang, J. (2023, March). Ilya Sutskever (OpenAI) and Jensen Huang (NVIDIA CEO): AI Today and Vision of the Future [Video]. YouTube. https://www.youtube.com/watch?v=Ckz8XA2hW84
 
@@ -196,10 +190,7 @@ Zelikman, E., Wu, Y., Mu, J., & Goodman, N. D. (2022). STaR: Bootstrapping Reaso
 
 ---
 
-You can download the full paper here:
+You can download the original paper PDF here:
 
 - [MSTU4133_Final_YuriGushiken-submit-copy.pdf](/media/MSTU4133_Final_YuriGushiken-submit-copy.pdf)
-
-</div>
-</details>
 

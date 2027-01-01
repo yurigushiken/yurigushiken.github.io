@@ -2,63 +2,113 @@
 layout: default
 ---
 
+{%- assign research_posts = site.posts | where: "section", "research" -%}
+{%- assign teaching_posts = site.posts | where: "section", "teaching" -%}
+{%- assign project_posts = site.posts | where: "section", "projects" -%}
+
 <div class="home">
-  {%- if page.title -%}
-    <h1 class="page-heading">{{ page.title }}</h1>
-  {%- endif -%}
 
-  {{ content }}
-
-<div class="intro-section">
-  <div class="intro-text">
-    <h1 class="intro-title">Mischa Gushiken (Yuri)</h1>
-    <p class="intro-subtitle">Work from <a href="https://www.tc.columbia.edu/lcl/" target="_blank">The Language and Cognitive Neuroscience Lab</a> (LCN Lab) (Teachers College), Instruction and Design, and Learning Projects.</p>
-    <p class="intro-about-link"><a href="{{ '/about/' | relative_url }}">About Yuri</a></p>
-  </div>
-  <div class="intro-carousel-container">
-    <div class="swiper introSwiper">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide">
-          <img src="{{ '/media/cover-01.jpg' | relative_url }}" alt="Presenting Eye-Track ML at Columbia Data Science Day (April 2025)" class="intro-carousel-image">
-          <p class="intro-carousel-caption">Presenting Eye-Track ML at Columbia Data Science Day (April 2025)</p>
-        </div>
-        <div class="swiper-slide">
-          <img src="{{ '/media/cover-4.jpg' | relative_url }}" alt="Meeting Dr. Susan Carey at the LCN Lab (April 2025)" class="intro-carousel-image">
-          <p class="intro-carousel-caption">Meeting Dr. Susan Carey, a prominent cognitive scientist, at the Language and Cognitive Neuroscience (LCN) Lab. (April 2025)</p>
-        </div>
-        <div class="swiper-slide">
-          <img src="{{ '/media/cover-02.jpg' | relative_url }}" alt="Teaching at Friends Seminary School, NYC (January 2025)" class="intro-carousel-image">
-          <p class="intro-carousel-caption">Teaching at Friends Seminary School, New York City. (January 2025)</p>
-        </div>
-        <div class="swiper-slide">
-          <img src="{{ '/media/cover-03.png' | relative_url }}" alt="Class project: Pose Prompter (December 2023)" class="intro-carousel-image">
-          <p class="intro-carousel-caption">Class project: Pose Prompter. Teachers College. (December 2023)</p>
-        </div>
-        <div class="swiper-slide">
-          <img src="{{ '/media/cover5.jpg' | relative_url }}" alt="Presenting poster, CNS 2025 (March 2025)" class="intro-carousel-image">
-          <p class="intro-carousel-caption">Presenting poster, CNS 2025 (March 2025)</p>
-        </div>
-        <div class="swiper-slide">
-          <img src="{{ '/media/CDS-2026-01.jpg' | relative_url }}" alt="Presenting poster, CDS 2026" class="intro-carousel-image">
-          <p class="intro-carousel-caption">Presenting poster, CDS 2026</p>
-        </div>
-      </div>
-      <div class="swiper-button-next"></div>
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-pagination"></div>
+  <section class="hero-editorial">
+    <p class="hero-kicker">University of Delaware · Department of Linguistics &amp; Cognitive Science</p>
+    <h1 class="hero-title">{{ site.title | escape }}</h1>
+    <div class="hero-lead">
+      {% include home_intro.html %}
     </div>
-  </div>
+    <div class="hero-links">
+      <a class="hero-link-primary" href="{{ '/about/' | relative_url }}">About Yuri &rarr;</a>
+      <a href="#research">Research ({{ research_posts.size }})</a>
+      <a href="#teaching">Teaching ({{ teaching_posts.size }})</a>
+      <a href="#projects">Projects &amp; Writing ({{ project_posts.size }})</a>
+    </div>
+  </section>
+
+  <section id="research" class="home-section">
+    <div class="section-header">
+      <h2 class="section-heading">Research &amp; Tools</h2>
+      <a class="section-more" href="{{ '/research/' | relative_url }}">All research &rarr;</a>
+    </div>
+    <div class="research-list">
+      {%- for post in research_posts -%}
+        {% include project_card.html post=post variant="research" %}
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section id="teaching" class="home-section">
+    <div class="section-header">
+      <h2 class="section-heading">Teaching</h2>
+      <a class="section-more" href="{{ '/teaching/' | relative_url }}">All teaching &rarr;</a>
+    </div>
+    <div class="compact-grid">
+      {%- for post in teaching_posts -%}
+        {% include project_card.html post=post variant="compact" %}
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section id="projects" class="home-section home-section--secondary">
+    <div class="section-header">
+      <h2 class="section-heading">Selected Projects &amp; Writing</h2>
+      <a class="section-more" href="{{ '/projects/' | relative_url }}">All projects &rarr;</a>
+    </div>
+    <div class="compact-grid">
+      {%- for post in project_posts -%}
+        {% include project_card.html post=post variant="secondary" %}
+      {%- endfor -%}
+    </div>
+  </section>
+
+</div>
+
+<div class="home">
+  <section id="moments" class="home-section home-section--moments">
+    <div class="section-header">
+      <h2 class="section-heading section-heading--subtle">Selected Moments</h2>
+    </div>
+    <div class="intro-carousel-container">
+      <div class="swiper introSwiper" role="region" aria-label="Selected moments" aria-roledescription="carousel">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <img src="{{ '/media/CDS-2026-01.jpg' | relative_url }}" alt="Presenting infant gaze patterns poster at CDS 2026 in Montreal" class="intro-carousel-image" loading="lazy">
+            <p class="intro-carousel-caption">Presenting infant event-parsing poster at Cognitive Development Society (CDS) 2026, Montreal</p>
+          </div>
+          <div class="swiper-slide">
+            <img src="{{ '/media/cover-01.jpg' | relative_url }}" alt="Presenting Eye-Track ML at Columbia Data Science Day (April 2025)" class="intro-carousel-image" loading="lazy">
+            <p class="intro-carousel-caption">Presenting Eye-Track ML at Columbia Data Science Day (April 2025)</p>
+          </div>
+          <div class="swiper-slide">
+            <img src="{{ '/media/cover-4.jpg' | relative_url }}" alt="Meeting Dr. Susan Carey at the LCN Lab (April 2025)" class="intro-carousel-image" loading="lazy">
+            <p class="intro-carousel-caption">Meeting Dr. Susan Carey at the Language and Cognitive Neuroscience (LCN) Lab (April 2025)</p>
+          </div>
+          <div class="swiper-slide">
+            <img src="{{ '/media/cover5.jpg' | relative_url }}" alt="Presenting EEG Numerosity poster at CNS 2025 (April 2025)" class="intro-carousel-image" loading="lazy">
+            <p class="intro-carousel-caption">Presenting EEG numerosity poster at Cognitive Neuroscience Society (CNS) 2025, Boston</p>
+          </div>
+          <div class="swiper-slide">
+            <img src="{{ '/media/cover-02.jpg' | relative_url }}" alt="Teaching at Friends Seminary School, NYC (January 2025)" class="intro-carousel-image" loading="lazy">
+            <p class="intro-carousel-caption">Teaching machine learning concepts at Friends Seminary School, New York City (January 2025)</p>
+          </div>
+          <div class="swiper-slide">
+            <img src="{{ '/media/cover-03.png' | relative_url }}" alt="Pose Prompter interactive system (December 2023)" class="intro-carousel-image" loading="lazy">
+            <p class="intro-carousel-caption">Pose Prompter real-time hand-tracking &amp; generative imaging system, Teachers College (December 2023)</p>
+          </div>
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
+    if (!window.Swiper) return;
     new Swiper('.introSwiper', {
       loop: true,
-      spaceBetween: 10,
-      autoplay: {
-        delay: 4000,
-        disableOnInteraction: true
-      },
+      spaceBetween: 16,
+      speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300,
       pagination: {
         el: '.introSwiper .swiper-pagination',
         clickable: true,
@@ -73,94 +123,3 @@ layout: default
     });
   });
 </script>
-
-  {%- assign lcn_posts = site.posts | where_exp: "post", "post.categories contains 'lcn-lab'" -%}
-  {%- assign instruction_posts = site.posts | where_exp: "post", "post.categories contains 'instruction'" -%}
-  {%- assign learning_projects_posts = site.posts | where_exp: "post", "post.categories contains 'learning-projects'" -%}
-
-  {%- assign pastel_colors = "#FFDFD3,#D3FFDF,#D3DFFF,#FFF0D3,#FFD3FF,#D3FFFF" | split: ',' -%}
-  {%- assign pastel_color_count = pastel_colors | size -%}
-
-  <div class="home-columns">
-    <!-- LCN Lab Column -->
-    <div class="home-column">
-      <h2 class="column-heading">LCN Lab</h2>
-      {%- if lcn_posts.size > 0 -%}
-        <ul class="post-list">
-          {%- for post in lcn_posts -%}
-          {%- assign current_pastel_index = forloop.index0 | modulo: pastel_color_count -%}
-          {%- assign placeholder_color = pastel_colors[current_pastel_index] -%}
-          <li>
-            {% include post_list_item_with_thumbnail.html post=post placeholder_color=placeholder_color %}
-          </li>
-          {%- endfor -%}
-        </ul>
-      {%- else -%}
-        <p>{{ site.theme_settings.l10n.no_posts_found }}</p>
-      {%- endif -%}
-    </div>
-
-    <!-- Instruction Column -->
-    <div class="home-column">
-      <h2 class="column-heading">Instruction</h2>
-      {%- if instruction_posts.size > 0 -%}
-        <ul class="post-list">
-          {%- for post in instruction_posts -%}
-          {%- assign current_pastel_index = forloop.index0 | modulo: pastel_color_count -%}
-          {%- assign placeholder_color = pastel_colors[current_pastel_index] -%}
-          <li>
-            {% include post_list_item_with_thumbnail.html post=post placeholder_color=placeholder_color %}
-          </li>
-          {%- endfor -%}
-        </ul>
-      {%- else -%}
-        <p>{{ site.theme_settings.l10n.no_posts_found }}</p>
-      {%- endif -%}
-    </div>
-
-    <!-- Hobby Column -->
-    <div class="home-column">
-      <h2 class="column-heading">For Fun Projects</h2>
-      {%- if learning_projects_posts.size > 0 -%}
-        <ul class="post-list">
-          {%- for post in learning_projects_posts -%}
-          {%- assign current_pastel_index = forloop.index0 | modulo: pastel_color_count -%}
-          {%- assign placeholder_color = pastel_colors[current_pastel_index] -%}
-          <li>
-            {% include post_list_item_with_thumbnail.html post=post placeholder_color=placeholder_color %}
-          </li>
-          {%- endfor -%}
-        </ul>
-      {%- else -%}
-        <p>{{ site.theme_settings.l10n.no_posts_found }}</p>
-      {%- endif -%}
-    </div>
-  </div>
-
-  {%- comment -%}
-  Original post listing (now replaced by columns):
-  {%- if site.posts.size > 0 -%}
-    <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
-    <ul class="post-list">
-      {%- for post in site.posts -%}
-      <li>
-        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
-        <h3>
-          <a class="post-link" href="{{ post.url | relative_url }}">
-            {{ post.title | escape }}
-          </a>
-        </h3>
-        {%- if site.show_excerpts -%}
-          {{ post.excerpt }}
-        {%- endif -%}
-      </li>
-      {%- endfor -%}
-    </ul>
-
-    
-  {%- endif -%}
-  {%- endcomment -%}
-
-  
-</div>

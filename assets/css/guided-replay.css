@@ -1,0 +1,175 @@
+/* The replay is a dark panel in both site themes. */
+.gaze-replay {
+  --gaze-link: #76baff;
+  --gaze-line: #303030;
+  color-scheme: dark;
+  line-height: 1.6;
+}
+.gaze-replay [hidden], .gaze-replay dialog:not([open]) { display: none; }
+.gaze-replay button {
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  border-radius: 4px;
+  touch-action: manipulation;
+}
+.gaze-replay button:disabled { opacity: .35; cursor: default; }
+.gaze-replay :focus-visible { outline: 2px solid var(--gaze-link); outline-offset: 3px; }
+.gaze-replay a { color: var(--gaze-link); text-underline-offset: 3px; }
+.gaze-replay a:hover { color: #abd4ff; }
+.gaze-replay svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gaze-replay .gaze-intro { max-width: none; margin: 16px 0 24px; text-wrap: pretty; }
+.gaze-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.78fr) minmax(266px, 1fr);
+  gap: clamp(22px, 3.5vw, 40px);
+}
+.gaze-grid figure { min-width: 0; margin: 0; }
+.gaze-grid figcaption { font-size: .93rem; line-height: 1.55; color: var(--text-secondary); margin-top: 12px; text-wrap: pretty; }
+.gaze-screen {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 640 / 496;
+  overflow: hidden;
+  border: 1px solid #343434;
+  border-radius: 7px;
+  background: black;
+}
+.gaze-screen canvas { display: block; width: 100%; height: auto; }
+.gaze-screen .gaze-original, .gaze-screen .gaze-original:hover { padding: 1rem; text-align: center; color: #9acfff; }
+.gaze-sidebar { padding-top: 7px; }
+.gaze-replay .gaze-label {
+  margin: 0;
+  color: var(--text-secondary);
+  font: 500 .76rem/1.45 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.gaze-moments { display: grid; margin: 14px 0 16px; gap: 4px; }
+.gaze-moments button {
+  display: grid;
+  grid-template-columns: 11px 1fr auto;
+  gap: 3px 12px;
+  align-items: center;
+  padding: 13px 14px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.gaze-moments button:hover { background: #1f1f1f; }
+.gaze-moments button[aria-current] { background: #1a242e; border-color: #365575; }
+.gaze-moments strong { color: var(--text-primary); font-size: 1rem; font-weight: 600; }
+.gaze-key { width: 10px; height: 10px; border-radius: 50%; }
+.gaze-key.body { background: #9daabe; }
+.gaze-key.toy { background: #ce79b7; }
+.gaze-key.man { background: #a1b97e; }
+.gaze-key.woman { background: #d7957e; }
+.gaze-time { font: .78rem/1.4 var(--font-mono); color: #aaa; }
+[aria-current] .gaze-time { color: var(--gaze-link); }
+.gaze-note { grid-column: 2 / 4; color: var(--text-secondary); font-size: .9rem; line-height: 1.45; }
+.gaze-play, .gaze-trial, .gaze-pdf, .gaze-source, .gaze-dialog-header, .gaze-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gaze-guide .gaze-play {
+  justify-content: center;
+  width: 100%;
+  min-height: 45px;
+  margin-bottom: 14px;
+  color: #b6dcff;
+  font-weight: 600;
+  background: #1b3045;
+  border: 1px solid #426689;
+  border-radius: 6px;
+}
+.gaze-guide .gaze-play:hover { background: #234261; border-color: var(--gaze-link); color: white; }
+.gaze-play::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-block: 7px solid transparent;
+  border-left: 12px solid currentColor;
+}
+.gaze-play.is-playing::before { width: 4px; height: 14px; border: 0; border-inline: 4px solid currentColor; }
+.gaze-trial, .gaze-source { min-height: 40px; font-size: .92rem; line-height: 1.4; }
+.gaze-trial { border-top: 1px solid var(--gaze-line); padding: 16px 0 4px; }
+.gaze-trial svg, .gaze-source svg { width: 16px; }
+.gaze-poster {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--gaze-line);
+}
+.gaze-poster h3 { margin: 5px 0 0; font-size: 1.02rem; line-height: 1.4; text-wrap: pretty; }
+.gaze-photo { position: relative; }
+.gaze-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: brightness(.86); }
+.gaze-photo:hover img { filter: none; }
+.gaze-photo svg { position: absolute; bottom: 5px; right: 5px; width: 21px; height: 21px; padding: 3px; border-radius: 3px; background: #111b; color: white; }
+.gaze-pdf { min-height: 38px; font-size: .93rem; }
+.gaze-pdf span { color: var(--text-secondary); font: .75rem var(--font-mono); }
+
+/* The separate trial keeps its own player inside the dialog. */
+.gaze-replay dialog {
+  width: min(704px, calc(100vw - 28px));
+  max-height: 95dvh;
+  margin: auto;
+  padding: 10px 16px 14px;
+  background: #161616;
+  color: #d6d6d6;
+  border-radius: 9px;
+  border: 1px solid #464646;
+}
+.gaze-replay dialog::backdrop { background: #000c; }
+body:has(.gaze-replay dialog[open]) { overflow: hidden; }
+.gaze-dialog-header { justify-content: space-between; padding-bottom: 8px; }
+.gaze-dialog-header h3 { margin: 0; font-size: 1rem; color: #ececec; }
+.gaze-replay dialog button { display: grid; place-items: center; flex: none; width: 38px; height: 38px; }
+.gaze-replay dialog button:enabled:hover { background: #292929; color: white; }
+.gaze-replay dialog .gaze-screen { aspect-ratio: auto; }
+.gaze-replay dialog canvas, .gaze-detail-photo img { display: block; width: 100%; max-height: 66dvh; object-fit: contain; }
+.gaze-controls { padding: 4px; gap: 2px; background: #1d1d1d; border-radius: 4px; }
+.gaze-controls .gaze-play { color: #a0d0ff; }
+.gaze-controls input { flex: 1; min-width: 32px; height: 30px; margin: 0 6px; cursor: pointer; accent-color: var(--gaze-link); }
+.gaze-count { font: .79rem/1 var(--font-mono); color: #cacaca; margin: 0 5px; white-space: nowrap; }
+.gaze-source { width: fit-content; margin: 8px 0 -5px; }
+
+@media (max-width: 910px) {
+  .gaze-grid { gap: 22px; }
+  .gaze-moments button { padding: 9px 10px; }
+  .gaze-note { font-size: .87rem; }
+}
+@media (max-width: 740px) {
+  .gaze-replay .gaze-intro { margin: 12px 0 18px; }
+  .gaze-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .gaze-sidebar { padding: 0; }
+  .gaze-moments { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 10px 0; gap: 6px; }
+  .gaze-moments button { background: #1c1c1c; padding: 11px 8px; gap: 7px; grid-template-columns: 10px 1fr; }
+  .gaze-moments strong { font-size: .89rem; }
+  .gaze-note, .gaze-time { display: none; }
+  .gaze-poster { grid-template-columns: 102px 1fr; gap: 0 16px; padding-top: 20px; margin-top: 24px; }
+  .gaze-photo { grid-row: span 2; }
+  .gaze-photo img { aspect-ratio: 1; }
+  .gaze-poster h3 { font-size: .93rem; }
+  .gaze-replay dialog { padding: 8px; }
+}
+@media (max-width: 375px) {
+  .gaze-moments strong { font-size: .8rem; }
+  .gaze-poster { grid-template-columns: 80px 1fr; gap: 0 10px; }
+  .gaze-replay dialog button { width: 32px; }
+}

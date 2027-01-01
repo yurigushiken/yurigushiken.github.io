@@ -1,48 +1,63 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {%- seo -%}
-    <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/fonts/fonts.css' | relative_url }}">
+    {% if page.layout == 'home' or page.carousel %}
+    <link rel="stylesheet" href="{{ '/assets/swiper/swiper.css' | relative_url }}">
+    <script defer src="{{ '/assets/swiper/swiper.js' | relative_url }}"></script>
+    {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    {% if page.turtle_example %}
+    <link rel="stylesheet" href="{{ '/assets/css/turtle-example.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/turtle-example.js' | relative_url }}"></script>
+    {% endif %}
+    {% if page.layout == 'home' and site.landscape_intro %}
+    <link rel="stylesheet" href="{{ '/assets/entrance/atlas.css' | relative_url }}">
+    <script defer src="{{ '/assets/entrance/atlas.js' | relative_url }}"></script>
+    {% endif %}
+    {% if page.guided_replay %}
+    <link rel="stylesheet" href="{{ '/assets/css/guided-replay.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/guided-replay.js' | relative_url }}"></script>
+    {% endif %}
     {%- feed_meta -%}
     {%- if jekyll.environment == 'production' and site.google_analytics -%}
       {%- include google-analytics.html -%}
     {%- endif -%}
-
-    <!-- Swiper.js CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css" />
-
-    <!-- REMOVED Glide.js CSS -->
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.6.0/css/glide.core.min.css" integrity="sha512-NovMjQEE8D70QmM0N+2H8nPZ/XXN8HkH7mXjGvkKq/NfIuRfYB7NnyvkE1G2i8h5ghzF7Q9J2PXF5q4Z+2P9Eg==" crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.6.0/css/glide.theme.min.css" integrity="sha512-uYH5Qx+9u6U4wYhXkdD0R/kxqP/e7H2mzGaQ68N8q5F/ZR/jDPEb/D6CT+w5qj7FMyFGvwV9s/yq1h4wJ9fSbg==" crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
-
   </head>
 
   <body>
-
+    {% if page.layout == 'home' and site.landscape_intro %}
+      {% include entrance.html %}
+    {% endif %}
     <header class="site-header" role="banner">
-      <div class="wrapper">
-        <a class="site-title" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
-        <nav class="site-nav">
-          <input type="checkbox" id="nav-trigger" class="nav-trigger" />
-          <label for="nav-trigger">
-            <span class="menu-icon">
-              <svg viewBox="0 0 18 15" width="18px" height="15px">
-                <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
-              </svg>
-            </span>
-          </label>
-
-          <div class="trigger">
-            <a class="page-link" href="{{ site.baseurl }}/about/">About</a>
-            <a class="page-link" href="https://github.com/yurigushiken">GitHub Profile</a>
+      <div class="wrapper header-inner">
+        <a class="site-title" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+        <nav class="portfolio-nav" aria-label="Main">
+          <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-links" hidden>
+            <svg aria-hidden="true" viewBox="0 0 20 16" width="20" height="16">
+              <path d="M1 2h18M1 8h18M1 14h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="visually-hidden">Menu</span>
+          </button>
+          <div id="main-links" class="nav-links">
+            <a class="page-link{% if page.url == '/research/' or page.section == 'research' %} is-active{% endif %}" href="{{ '/research/' | relative_url }}">Research</a>
+            <a class="page-link{% if page.url == '/teaching/' or page.section == 'teaching' %} is-active{% endif %}" href="{{ '/teaching/' | relative_url }}">Teaching</a>
+            <a class="page-link{% if page.url == '/projects/' or page.section == 'projects' %} is-active{% endif %}" href="{{ '/projects/' | relative_url }}">Projects &amp; Writing</a>
+            <a class="page-link{% if page.url == '/about/' %} is-active{% endif %}" href="{{ '/about/' | relative_url }}">About</a>
+            {% unless page.hide_github %}
+            <a class="page-link page-link-ext" href="https://github.com/yurigushiken" target="_blank" rel="noopener">GitHub</a>
+            {% endunless %}
           </div>
         </nav>
       </div>
     </header>
+
+    <script src="{{ '/assets/js/navigation.js' | relative_url }}"></script>
 
     <main class="page-content" aria-label="Content">
       <div class="wrapper">
@@ -51,43 +66,21 @@
     </main>
 
     <footer class="site-footer h-card">
-      <div class="wrapper">
-        
-
-        <div class="footer-col-wrapper">
-          <div class="footer-col footer-col-1">
-            <ul class="contact-list">
-              <li class="p-name">
-                {%- if site.author -%}
-                  {{ site.author | escape }}
-                {%- else -%}
-                  {{ site.title | escape }}
-                {%- endif -%}
-                </li>
-                {%- if site.email -%}
-                <li><a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-                {%- endif -%}
-            </ul>
-          </div>
-
-          <div class="footer-col footer-col-2">
-            {%- include social.html -%}
-          </div>
-
-          <div class="footer-col footer-col-3">
-            <p>{{- site.description | escape -}}</p>
-          </div>
+      <div class="wrapper footer-inner">
+        <div class="footer-identity">
+          <div class="footer-name">{{ site.title | escape }}</div>
+          <div class="footer-affiliation">Department of Linguistics &amp; Cognitive Science · University of Delaware</div>
+        </div>
+        <div class="footer-links">
+          {%- if site.email -%}
+            <a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+          {%- endif -%}
+          {%- if site.github_username and page.hide_github != true -%}
+            <a href="https://github.com/{{ site.github_username | cgi_escape | escape }}" target="_blank" rel="noopener">github.com/{{ site.github_username | escape }}</a>
+          {%- endif -%}
         </div>
       </div>
     </footer>
 
-  </div>
-
-  <!-- Swiper.js JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
-
-  <!-- REMOVED Glide.js JS -->
-  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.6.0/glide.min.js" integrity="sha512-PyLUwP5mXWZ+zJ+1Xf/MV2JS/f7LVT47e4C9F4rn5UfGCgYJ4SD7kvckoyx8Q05mGmw0sB7YwS/j2GFQY/wJrw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> -->
-
-</body>
+  </body>
 </html>

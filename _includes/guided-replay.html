@@ -1,0 +1,77 @@
+<div class="gaze-replay" role="group" aria-labelledby="eye-tracking-visualizations">
+  <p class="gaze-intro">Where does the viewer look as the woman holds up a toy? Follow one adult’s gaze through the interaction.</p>
+  <div class="gaze-grid">
+    <figure>
+      <div class="gaze-screen">
+        <canvas id="guide-player" width="640" height="496" role="img" hidden
+          aria-label="An adult’s gaze shifts from the woman’s body to the toy, then to the man’s face and the woman’s face."></canvas>
+        <a class="gaze-original" href="{{ '/media/infant_event-representations-v2-gif.gif' | relative_url }}">Open the coded gaze recording (GIF)</a>
+      </div>
+      <figcaption>The dot marks gaze. The colored regions show how <a href="{{ '/research/eye-track-ml/' | relative_url }}">Eye-Track ML</a> labels the scene.</figcaption>
+    </figure>
+    <div class="gaze-sidebar">
+      <div class="gaze-guide" hidden>
+        <h3 class="gaze-label" id="gaze-moment-heading">Jump to a moment</h3>
+        <div class="gaze-moments" role="group" aria-labelledby="gaze-moment-heading">
+          <button type="button" data-jump="11" data-from="11" data-until="12" aria-controls="guide-player">
+            <span class="gaze-key body"></span><strong>Woman’s body</strong><span class="gaze-time" title="Recording time">1:06.53</span>
+            <span class="gaze-note">The viewer looks at her shirt.</span>
+          </button>
+          <button type="button" data-jump="16" data-from="13" data-until="20" aria-controls="guide-player" aria-current="step">
+            <span class="gaze-key toy"></span><strong>Toy</strong><span class="gaze-time" title="Recording time">1:07.20</span>
+            <span class="gaze-note">The gaze point lands on the toy.</span>
+          </button>
+          <button type="button" data-jump="22" data-from="21" data-until="25" aria-controls="guide-player">
+            <span class="gaze-key man"></span><strong>Man’s face</strong><span class="gaze-time" title="Recording time">1:08.00</span>
+            <span class="gaze-note">The viewer looks up at the man.</span>
+          </button>
+          <button type="button" data-jump="30" data-from="26" data-until="32" aria-controls="guide-player">
+            <span class="gaze-key woman"></span><strong>Woman’s face</strong><span class="gaze-time" title="Recording time">1:09.07</span>
+            <span class="gaze-note">Gaze shifts across to the woman.</span>
+          </button>
+        </div>
+        <button type="button" class="gaze-play" aria-controls="guide-player"><span>Play on loop</span></button>
+      </div>
+      <a class="gaze-trial" href="{{ '/media/infant_event-representations-original-video-gif.gif' | relative_url }}">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+        See a gaze trace from another trial
+      </a>
+    </div>
+  </div>
+  <div class="gaze-poster">
+    <a class="gaze-photo" href="{{ '/media/CDS-2026-01.jpg' | relative_url }}" aria-label="Enlarge the conference photograph">
+      <img src="{{ '/media/CDS-2026-01.jpg' | relative_url }}" loading="lazy" width="140" height="105" alt="Mischa Gushiken presenting the infant gaze poster in Montreal.">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+    </a>
+    <div>
+      <span class="gaze-label">CDS 2026 · Montreal</span>
+      <h3>Infant event parsing in Give and Show events</h3>
+    </div>
+    <a class="gaze-pdf" href="{{ '/media/CDS-poster.pdf' | relative_url }}" target="_blank" rel="noopener">View poster <span>PDF</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+    </a>
+  </div>
+  <dialog aria-labelledby="gaze-detail-title">
+    <div class="gaze-dialog-header">
+      <h3 id="gaze-detail-title"></h3>
+      <button type="button" aria-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="gaze-detail-photo" hidden></div>
+    <div class="gaze-detail-trial" hidden>
+      <div class="gaze-screen">
+        <canvas id="trial-player" width="640" height="480" role="img" hidden aria-label="A blue dot traces the viewer’s gaze as two people meet and exchange an object."></canvas>
+        <a class="gaze-original" href="{{ '/media/infant_event-representations-original-video-gif.gif' | relative_url }}">Open the original recording (GIF)</a>
+      </div>
+      <div class="gaze-controls" hidden>
+        <button type="button" class="gaze-play" aria-controls="trial-player"><span class="visually-hidden">Play</span></button>
+        <input type="range" min="1" step="1" aria-label="Clip frame" aria-controls="trial-player">
+        <span class="gaze-count"></span>
+        <button type="button" aria-label="Previous frame" class="gaze-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5v14"/><path fill="currentColor" stroke="none" d="M20 5 9 12 20 19Z"/></svg></button>
+        <button type="button" aria-label="Next frame" class="gaze-next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 5v14"/><path fill="currentColor" stroke="none" d="M4 5 15 12 4 19Z"/></svg></button>
+      </div>
+      <a class="gaze-source" href="https://youtu.be/45lbqvLpGYQ" target="_blank" rel="noopener">Watch on YouTube
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
+    </div>
+  </dialog>
+</div>

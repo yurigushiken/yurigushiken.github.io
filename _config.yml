@@ -19,17 +19,23 @@
 # in the templates via {{ site.myvariable }}.
 
 title: Mischa Gushiken (Yuri)
-email: mischagushiken@gmail.com
+tagline: Linguistics and Cognitive Science
+email: yurig@udel.edu
 description: >- # this means to ignore newlines until "baseurl:"
-  This is the professional site of Yuri Gushiken. Here you will find information about my educational and professional career, projects, and blog posts.
+  Academic and computational portfolio of Mischa Gushiken (Yuri), Ph.D. student in Linguistics & Cognitive Science at the University of Delaware.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://yurigushiken.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 github_username: yurigushiken
 
 # Build settings
 theme: minima
+# Set to false to open directly on the portfolio.
+landscape_intro: true
 plugins:
   - jekyll-feed
+
+feed:
+  posts_limit: 15
 
 # Exclude from processing.
 # The following items will not be processed, by default.
@@ -38,6 +44,10 @@ plugins:
 #
 exclude:
   - _local/
+  - README.md
+  - assets/press/
+  - assets/css/carousel.css
+  - assets/js/carousel.js
   - .sass-cache/
   - .jekyll-cache/
   - gemfiles/

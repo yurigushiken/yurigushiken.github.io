@@ -1,157 +1,48 @@
 ---
 layout: post
-title: "Oral Assessment Rubric"
+title: "Oral Assessment Rubric for Elementary Coding"
 date: 2025-01-24 09:00:00 -0400
-categories: instruction
+period: "2025"
+section: teaching
+categories: teaching instruction
+permalink: /teaching/oral-assessment-rubric/
+venue: "K-12 Placement · Grade 3 Turtle Art"
+tag_label: "Oral Assessment"
 thumbnail: /media/oa-02.png
-subtitle: "An oral assessment method to evaluate students' understanding of coding module."
+description: "How can one tell whether a third grader understands the code they wrote? I designed a rubric for an oral assessment of Turtle Art projects and analyzed the class results in R."
+turtle_example: true
 ---
 
-<div style="padding: 15px; border: 1px solid #555; border-radius: 5px; margin-bottom: 20px; background-color: #333a45;">
-  <h3 style="margin-top: 0; color: #eee;">What it is:</h3>
-  <p style="font-size: 1.1em; color: #ccc;">An oral assessment method to evaluate students' understanding of coding module.</p>
+## Why ask students to talk through their code?
 
-  <h3 style="color: #eee;">What we did:</h3>
-  <ul style="font-size: 1.1em; list-style-type: disc; padding-left: 20px; color: #ccc;">
-    <li>Design an oral assessment and rubric for Grade 3 Turtle Art.</li>
-    <li>Conduct one-on-one assessments.</li>
-    <li>Observe how students articulate their understanding of coding concepts.</li>
-    <li>In-the-moment teaching.</li>
-    <li>Analyze student performance with R.</li>
-    <li>Plan curriculum improvements using Understanding by Design (UBD).</li>
-  </ul>
-</div>
+As AI became more widely available, I wondered how much a student's submitted work could tell me about a student’s thinking. I wanted to hear how students worked through their assignments. For some students, it’s easier to explain an idea aloud than in writing.
 
-<!-- Top (Main) Swiper -->
-<div style="--swiper-navigation-color: #fff; --swiper-pagination-color: #333; margin-bottom: 10px; background-color: #383838;" class="swiper oaSwiper2">
-  <div class="swiper-wrapper">
-    <div class="swiper-slide">
-      <div style="text-align: center; border: 1px solid #ddd; padding: 10px; height: 400px; display: flex; flex-direction: column; justify-content: space-between;">
-        <div style="flex-grow: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-          <img src="/media/oa-01.png" alt="Turtle Art Oral assessment rubric" style="max-width: 100%; max-height: 90%; object-fit: contain;">
-        </div>
-        <p style="text-align: center; font-size: 0.9em; margin-top: 10px; flex-shrink: 0;"><em>Turtle Art Oral assessment rubric</em></p>
-      </div>
-    </div>
-    <div class="swiper-slide">
-      <div style="text-align: center; border: 1px solid #ddd; padding: 10px; height: 400px; display: flex; flex-direction: column; justify-content: space-between;">
-        <div style="flex-grow: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-          <img src="/media/oa-02.png" alt="Question 4: What shape does this make?" style="max-width: 100%; max-height: 90%; object-fit: contain;">
-        </div>
-        <p style="text-align: center; font-size: 0.9em; margin-top: 10px; flex-shrink: 0;"><em>Question 4: What shape does this make? (Answer: Triangle)</em></p>
-      </div>
-    </div>
-    <div class="swiper-slide">
-      <div style="text-align: center; border: 1px solid #ddd; padding: 10px; height: 400px; display: flex; flex-direction: column; justify-content: space-between;">
-        <div style="flex-grow: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-          <img src="/media/oa-02.5.png" alt="Performance levels for question 4" style="max-width: 100%; max-height: 90%; object-fit: contain;">
-        </div>
-        <p style="text-align: center; font-size: 0.9em; margin-top: 10px; flex-shrink: 0;"><em>Performance levels for question 4 "What shape does this make?" (Answer: Triangle)</em></p>
-      </div>
-    </div>
-    <div class="swiper-slide">
-      <div style="text-align: center; border: 1px solid #ddd; padding: 10px; height: 400px; display: flex; flex-direction: column; justify-content: space-between;">
-        <div style="flex-grow: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-          <img src="/media/oa-2.6.png" alt="Proportion of correct answers by class" style="max-width: 100%; max-height: 90%; object-fit: contain;">
-        </div>
-        <p style="text-align: center; font-size: 0.9em; margin-top: 10px; flex-shrink: 0;"><em>Proportion of correct answers by class for question 4 "What shape does this make?" (Answer: Triangle)</em></p>
-      </div>
-    </div>
-    <div class="swiper-slide">
-      <div style="text-align: center; border: 1px solid #ddd; padding: 10px; height: 400px; display: flex; flex-direction: column; justify-content: space-between;">
-        <div style="flex-grow: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-          <img src="/media/oa-03.png" alt="Proportion of correct scores by class" style="max-width: 100%; max-height: 90%; object-fit: contain;">
-        </div>
-        <p style="text-align: center; font-size: 0.9em; margin-top: 10px; flex-shrink: 0;"><em>Proportion of correct scores by class</em></p>
-      </div>
-    </div>
-  </div>
-  <div class="swiper-button-next"></div>
-  <div class="swiper-button-prev"></div>
-</div>
+At the end of our third grade Turtle Art unit, my cooperating teacher and I sat down with students one at a time. We showed them a few blocks of code and asked them to predict what the turtle would draw. Then we could ask how they knew.
 
-<!-- Bottom (Thumbs) Swiper -->
-<div thumbsSlider="" class="swiper oaSwiper" style="height: 100px; box-sizing: border-box; padding: 10px 0;">
-  <div class="swiper-wrapper">
-    <div class="swiper-slide" style="width: 25%; height: 100%; opacity: 0.4;"><img src="/media/oa-01.png" style="width:100%; height:100%; object-fit: cover;" /></div>
-    <div class="swiper-slide" style="width: 25%; height: 100%; opacity: 0.4;"><img src="/media/oa-02.png" style="width:100%; height:100%; object-fit: cover;" /></div>
-    <div class="swiper-slide" style="width: 25%; height: 100%; opacity: 0.4;"><img src="/media/oa-02.5.png" style="width:100%; height:100%; object-fit: cover;" /></div>
-    <div class="swiper-slide" style="width: 25%; height: 100%; opacity: 0.4;"><img src="/media/oa-2.6.png" style="width:100%; height:100%; object-fit: cover;" /></div>
-    <div class="swiper-slide" style="width: 25%; height: 100%; opacity: 0.4;"><img src="/media/oa-03.png" style="width:100%; height:100%; object-fit: cover;" /></div>
-  </div>
-</div>
+## Try one of our questions
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    var swiperThumbs = new Swiper(".oaSwiper", {
-      spaceBetween: 10,
-      slidesPerView: 4,
-      freeMode: true,
-      watchSlidesProgress: true,
-      clickable: true,
-      centeredSlides: true,
-    });
-    var swiperMain = new Swiper(".oaSwiper2", {
-      spaceBetween: 10,
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-      thumbs: {
-        swiper: swiperThumbs,
-      },
-      loop: true,
-      keyboard: {
-        enabled: true,
-      },
-    });
-  });
-</script>
+The turtle moves forward 60 steps, then turns right 120 degrees. It does this three times. Before you trace its path, picture where it will end up.
 
-<style>
-  .swiper-slide-thumb-active {
-    opacity: 1 !important;
-  }
-</style>
+{% include turtle-example.html %}
 
-<details style="margin-bottom: 20px; background-color: #282c34; padding: 15px; border-radius: 5px; border: 1px solid #444;">
-  <summary style="cursor: pointer; font-weight: bold; color: #7cc5ff; font-size: 1.2em;">Read Full Project Details...</summary>
-  <div style="padding-top: 15px; color: #bbb;" markdown="1">
+## What I listened for
 
+Naming the triangle was just the first part. We asked students to imagine what would happen if a second block spun the triangle around a point three times. Could they explain how the blocks would produce that pattern?
 
-My cooperating teacher and I ended our Grade 3 Turtle Art module with an oral assessment (OA). I designed a rubric to evaluate student responses for this assessment. Using OA, we uncovered how students understand coding concepts by letting them communicate through their thinking.
+<ol class="turtle-rubric" reversed>
+  <li><strong>Independent explanation</strong> The student identified the triangle, predicted three triangles arranged in a circle, and explained how the code produced the pattern.</li>
+  <li><strong>With a prompt</strong> A follow-up question helped the student identify the triangle and predict the pattern.</li>
+  <li><strong>Step by step</strong> The student needed help tracing the first triangle and a demonstration to picture the pattern.</li>
+</ol>
 
-### Application
+## What I’d teach next
 
-Speaking interactively can make abstract coding concepts tangible for students. Abstract ideas like code sequencing or pattern logic become more concrete when students must find words or body language to explain and defend their reasoning. They then make the information their own.
+When I analyzed the results in R, one contrast stood out. Most students could recognize basic shapes. Figuring out how to fix an incorrect turn angle was much harder.
 
-### Why Oral Assessment Works
+I’d start the next lesson with two versions of the same program. One turns 120 degrees, the other 90. Both take three equal steps. Why does only one path close? That question gives students a reason to explain what each turn does.
 
-Gordon Joughin states that oral assessments measure true student understanding, not just surface recall (Joughin, 2010).
-
-The interactive part of many oral assessments lets educators probe a student's knowledge, prompting them to articulate their thought processes (Joughin, 1998).
-
-Preparing for and participating in an oral defense often improves student learning, as students expect to explain and justify their ideas (Joughin, 2010).
-
-Oral assessments help confirm academic integrity, as students demonstrate knowledge directly (Joughin, 2010).
-
-They create "moments of articulation" where students connect with and express their knowledge powerfully, making learning tangible and personal (Joughin, 2010). This matches our observation of students "embodying" coding concepts.
-
-### Results
-
-We used the assessment for teaching and we had many teaching/learning moments. For example, while most students correctly identified basic shapes, debugging turn angles proved the most challenging concept for many. Data also showed no large performance difference between classes, but more variance among students within each class. This indicates a need to adapt our teaching to better reach certain students in every class, rather than an issue specific to one class's instruction.
-
-This experience also helped us define potential enduring understandings and essential questions to guide next year's module.
-
-### Taking Action
-
-Given our results, we plan to refine the Turtle Art module using the Understanding by Design (UBD) framework. This involves defining clear enduring understandings and essential questions upfront to guide all lessons. For example, an enduring understanding might be that "Small code adjustments significantly alter a pattern's shape and size." An essential question could be "How do repeated steps and turn angles create specific shapes?"
-
-### References
-
-Joughin, G. (1998). Dimensions of Oral Assessment. Assessment & Evaluation in Higher Education, 23(4), 367-378.
-
-Joughin, G. (2010). A short guide to oral assessment. Leeds Metropolitan University & University of Wollongong.
-
-  </div>
-</details> 
+<details>
+  <summary>Readings on oral assessment</summary>
+  <p>Joughin, G. (1998). Dimensions of oral assessment. <em>Assessment &amp; Evaluation in Higher Education, 23</em>(4), 367-378.</p>
+  <p>Joughin, G. (2010). <em>A short guide to oral assessment.</em> Leeds Metropolitan University &amp; University of Wollongong.</p>
+</details>

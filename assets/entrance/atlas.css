@@ -1,0 +1,191 @@
+/* Field Atlas opening, scoped to the homepage. */
+.field-atlas {
+  --atlas-ink: #172f2f;
+  --atlas-height: 100vh;
+  --atlas-height: 100svh;
+  --atlas-paper: #fcf0d3;
+  --atlas-ground: var(--bg-canvas, #121212);
+  position: relative;
+  height: var(--atlas-height);
+  color: var(--atlas-ink);
+  background: var(--atlas-ground);
+  isolation: isolate;
+}
+.field-atlas[data-parallax] { height: calc(var(--atlas-height) * 1.54); }
+.atlas-scene {
+  position: sticky;
+  top: 0;
+  height: var(--atlas-height);
+  overflow: hidden;
+  isolation: isolate;
+  background: #f2e4c5 url(paper.webp) center / cover;
+}
+.atlas-type {
+  position: absolute;
+  top: 13.5%;
+  width: 100%;
+  text-align: center;
+  will-change: transform, opacity;
+}
+.atlas-name {
+  margin: 0;
+  font: 400 min(10.6vw, 18svh)/.98 "Times New Roman", serif;
+  letter-spacing: -.06em;
+}
+.atlas-name i { letter-spacing: -.062em; }
+.atlas-subject {
+  margin: 1.9svh 0 0;
+  font: italic clamp(19px, 1.85vw, 32px)/1.25 Georgia, serif;
+}
+.atlas-sun {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: min(15vw, 24svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(170deg, #df5931, #df3e1c);
+  box-shadow: 0 0 80px #ffc45844;
+}
+.atlas-sun::before, .atlas-sun::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #bd4f353a;
+  border-radius: 50%;
+  inset: -9%;
+}
+.atlas-sun::before { inset: -20%; border-style: dashed; }
+.field-atlas .atlas-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  will-change: transform;
+  pointer-events: none;
+}
+.atlas-range:nth-of-type(1) { top: 8%; }
+.atlas-range:nth-of-type(2) { top: 6%; }
+.atlas-range:nth-of-type(3) { top: 3%; }
+.atlas-flock, .atlas-grain, .atlas-shadow { position: absolute; inset: 0; pointer-events: none; }
+.atlas-flock { translate: 2% 1%; }
+.atlas-flock svg {
+  position: absolute;
+  fill: #1c2825;
+  overflow: visible;
+  animation: atlas-flight 7s ease-in-out infinite alternate paused;
+}
+.field-atlas[data-moving] .atlas-flock svg { animation-play-state: running; }
+@keyframes atlas-flight { to { translate: -4vw -1.7svh; rotate: -7deg; } }
+.atlas-grain { opacity: .23; mix-blend-mode: overlay; background: url(noise.webp); }
+
+/* Start with a narrow dark edge. Let the shadow extend up the foreground
+   as the trees approach. Its last few pixels match the header exactly. */
+.atlas-shadow {
+  top: auto;
+  height: 27%;
+  background: linear-gradient(to bottom, transparent, rgb(18 18 18 / .27) 40%, var(--atlas-ground) 98%);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+.atlas-top {
+  position: absolute;
+  z-index: 1;
+  top: env(safe-area-inset-top, 0px);
+  left: max(5.2vw, env(safe-area-inset-left, 0px));
+  right: max(5.2vw, env(safe-area-inset-right, 0px));
+  height: clamp(66px, 11.5svh, 100px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(17px, 2.5vw, 40px);
+}
+.atlas-motion svg, .atlas-descend svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  flex: none;
+}
+.field-atlas .atlas-skip {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  font: 500 14px/1.4 var(--font-sans);
+  color: var(--atlas-ink);
+  white-space: nowrap;
+  text-underline-offset: 5px;
+}
+.atlas-skip span { font-size: 17px; }
+.atlas-motion {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgb(23 47 47 / .48);
+  background: transparent;
+  color: inherit;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+}
+.atlas-motion[hidden] { display: none; }
+.atlas-motion:hover { background: rgb(23 47 47 / .1); }
+.atlas-motion svg { width: 17px; stroke-width: 2.2; }
+.field-atlas .atlas-descend {
+  position: absolute;
+  top: calc(var(--atlas-height) - max(5.5svh, env(safe-area-inset-bottom, 0px)));
+  left: 50%;
+  transform: translate(-50%, -100%);
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+  padding: 8px 12px;
+  color: var(--atlas-paper);
+  font: 400 12px/1.4 var(--font-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.atlas-descend svg { width: 19px; }
+.atlas-descend:not(:focus-visible) { opacity: var(--cue-opacity, 1); }
+.atlas-descend:hover svg { transform: translateY(3px); }
+.field-atlas :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.atlas-threshold { height: 0; scroll-margin-top: -78px; outline: 0; }
+
+@media (max-aspect-ratio: 4/5), (max-width: 700px) and (orientation: portrait) {
+  .atlas-type { top: 14%; }
+  .atlas-name { font-size: min(21vw, 10.6svh); line-height: .87; }
+  .atlas-name i { display: block; }
+  .atlas-subject { font-size: min(4.5vw, 2.5svh); }
+  .atlas-flock { translate: 6% 5%; }
+  .atlas-sun { width: min(32vw, 19svh); top: 49%; }
+  .field-atlas .atlas-range { width: 164%; left: -32%; }
+  .atlas-range:nth-of-type(1) { top: 11%; }
+  .atlas-range:nth-of-type(2) { top: 8%; }
+}
+@media (max-width: 800px) {
+  .atlas-top { gap: 14px; }
+  .field-atlas .atlas-skip { font-size: 13px; gap: 5px; }
+  .field-atlas .atlas-descend { font-size: 11px; }
+}
+@media (max-width: 500px) {
+  .atlas-top { gap: 12px; height: 78px; }
+}
+@media (min-aspect-ratio: 17/9) {
+  .atlas-type { top: 15.5%; }
+  .atlas-name { font-size: 16svh; }
+  .atlas-subject { font-size: 3.3svh; }
+}
+@media (max-height: 500px) {
+  .atlas-top { height: 50px; }
+  .atlas-motion { width: 34px; height: 34px; }
+  .atlas-subject { font-size: max(13px, 3.3svh); }
+  .field-atlas .atlas-descend { font-size: 10px; gap: 4px; top: calc(var(--atlas-height) - 3.5svh); }
+}
+@media print { .field-atlas, .atlas-threshold { display: none; } }

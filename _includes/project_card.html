@@ -1,0 +1,70 @@
+{%- assign post = include.post -%}
+{%- assign variant = include.variant | default: "research" -%}
+{%- assign summary = post.description | default: post.subtitle -%}
+{%- if post.period -%}
+  {%- assign display_date = post.period -%}
+{%- else -%}
+  {%- assign display_date = post.date | date: "%b %Y" -%}
+{%- endif -%}
+
+{%- assign thumb = nil -%}
+{%- if post.thumbnail and post.thumbnail != "" -%}
+  {%- if post.thumbnail contains "http://" or post.thumbnail contains "https://" -%}
+    {%- assign thumb = post.thumbnail -%}
+  {%- else -%}
+    {%- assign thumb = post.thumbnail | relative_url -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if variant == "research" -%}
+<article class="entry-card entry-card--research">
+  {%- if thumb -%}
+  <a class="entry-thumb{% if post.thumbnail_pair %} entry-thumb--pair{% elsif post.thumbnail_drawing %} entry-thumb--drawing{% endif %}"
+     {% if post.thumbnail_brightness %}style="filter: brightness({{ post.thumbnail_brightness | escape }})"{% endif %}
+     href="{{ post.url | relative_url }}" aria-hidden="true" tabindex="-1">
+    <img src="{{ thumb }}" alt="" loading="lazy">
+    {%- if post.thumbnail_pair -%}
+      <img src="{{ post.thumbnail_pair | relative_url }}" alt="" loading="lazy">
+    {%- endif -%}
+  </a>
+  {%- endif -%}
+  <div class="entry-body">
+    <div class="entry-meta">
+      <span class="entry-date">{{ display_date }}</span>
+      {%- if post.tag_label -%}
+        <span class="entry-sep">·</span>
+        <span class="entry-tag">{{ post.tag_label | escape }}</span>
+      {%- endif -%}
+      {%- if post.venue -%}
+        <span class="entry-sep">·</span>
+        <span class="entry-venue">{{ post.venue | escape }}</span>
+      {%- endif -%}
+    </div>
+    <h3 class="entry-title">
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    </h3>
+    {%- if summary -%}
+      <p class="entry-subtitle">{{ summary | escape }}</p>
+    {%- endif -%}
+  </div>
+</article>
+{%- else -%}
+<article class="entry-card entry-card--compact{% if variant == 'secondary' %} entry-card--secondary{% endif %}">
+  <div class="entry-meta">
+    <span class="entry-date">{{ display_date }}</span>
+    {%- if post.tag_label -%}
+      <span class="entry-sep">·</span>
+      <span class="entry-tag">{{ post.tag_label | escape }}</span>
+    {%- endif -%}
+  </div>
+  <h3 class="entry-title">
+    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+  </h3>
+  {%- if summary -%}
+    <p class="entry-subtitle">{{ summary | escape }}</p>
+  {%- endif -%}
+  {%- if post.venue -%}
+    <div class="entry-venue-line">{{ post.venue | escape }}</div>
+  {%- endif -%}
+</article>
+{%- endif -%}
